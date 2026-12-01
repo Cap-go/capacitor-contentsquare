@@ -21,10 +21,10 @@ if (text.includes("cursor-r8-ci")) {
   process.exit(0);
 }
 
-const needle = `        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }`;
+// Capacitor 8 template: minifyEnabled false + proguard-android.txt. Capacitor 9 template: minifyEnabled true +
+// proguard-android-optimize.txt (and shrinkResources true once verify-packed-example.sh patched it). Replace whichever
+// release block the generated app has.
+const needle = /^        release \{\n[\s\S]*?^        \}/m;
 
 const insert = `        release {
             // cursor-r8-ci: release minify for CI (debug signing)
@@ -34,7 +34,7 @@ const insert = `        release {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }`;
 
-if (!text.includes(needle)) {
+if (!needle.test(text)) {
   console.error(`[patch-example-android-release-minify] expected release block not found in ${file}`);
   process.exit(1);
 }
