@@ -1,6 +1,6 @@
 # @capgo/capacitor-contentsquare
 
-Add Contentsquare analytics and Session Replay to your Capacitor app with the official Contentsquare SDKs, packaged for Capacitor 8 with Swift Package Manager support.
+Add Contentsquare analytics and Session Replay to your Capacitor app with the official Contentsquare SDKs, packaged for Capacitor 9 with Swift Package Manager support.
 
 <a href="https://capgo.app/?ref=plugin_contentsquare"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-contentsquare" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
@@ -37,9 +37,9 @@ We build, improve and fix our plugins with heavy use of AI, so issues usually ge
 - **Official SDKs**: wraps the Contentsquare iOS and Android libraries.
 - **Platforms**: iOS and Android. Not available on web.
 
-Capacitor 8 wrapper for the official Contentsquare mobile SDKs.
+Capacitor 9 wrapper for the official Contentsquare mobile SDKs.
 
-This package keeps the official Contentsquare Capacitor API shape while updating the plugin packaging for Capacitor 8, Swift Package Manager, and Capgo's standard plugin template.
+This package keeps the official Contentsquare Capacitor API shape while updating the plugin packaging for Capacitor 9, Swift Package Manager, and Capgo's standard plugin template.
 
 ## Documentation
 
@@ -49,9 +49,23 @@ The upstream product documentation is available at [docs.contentsquare.com/en/ca
 
 | Plugin version | Capacitor compatibility | Native iOS SDK | Native Android SDK |
 | -------------- | ----------------------- | -------------- | ------------------ |
+| v9.*.* | v9.*.* | 4.52.4 | 4.52.4 |
 | v8.*.*         | v8.*.*                  | 4.52.4         | 4.52.4             |
 
-This is a community Capacitor 8 port. Contentsquare's official package currently targets Capacitor 7, but the documented API surface remains the same.
+This is a community Capacitor 9 port. Contentsquare's official package currently targets Capacitor 7, but the documented API surface remains the same.
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-contentsquare` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-contentsquare@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Install
 
