@@ -34,9 +34,11 @@ public class ContentsquarePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "excludeURLForReplay", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPIISelectors", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "collect", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "onReady", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "onReady", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
+    private let pluginVersion: String = "9.0.0"
     private var telemetry: ContentsquareTelemetry?
     private var tagInjector: ContentsquareTagInjector?
 
@@ -216,6 +218,10 @@ public class ContentsquarePlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func onReady(_ call: CAPPluginCall) {
         call.resolve()
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 
     private func registerExternalBridge() {

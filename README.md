@@ -128,6 +128,7 @@ To enable Contentsquare in-app features on iOS, your host app still needs the up
 * [`excludeURLForReplay(...)`](#excludeurlforreplay)
 * [`setPIISelectors(...)`](#setpiiselectors)
 * [`setCapturedElementsSelector(...)`](#setcapturedelementsselector)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 * [Enums](#enums)
 
@@ -250,6 +251,21 @@ Allows specific elements to be captured even when the current page is masked.
 | Param          | Type                |
 | -------------- | ------------------- |
 | **`elements`** | <code>string</code> |
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 

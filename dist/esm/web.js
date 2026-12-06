@@ -41,5 +41,8 @@ export class ContentsquareWeb extends WebPlugin {
         void telemetryItem;
         throw new Error('Contentsquare is only available on native platforms.');
     }
+    async getPluginVersion() {
+        return { version: 'web' };
+    }
 }
 //# sourceMappingURL=web.js.map

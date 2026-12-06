@@ -58,6 +58,9 @@ const ContentsquarePlugin = {
     async setCapturedElementsSelector(elements) {
         await Contentsquare.setCapturedElementsSelector({ elements });
     },
+    async getPluginVersion() {
+        return Contentsquare.getPluginVersion();
+    },
 };
 
 class ContentsquareWeb extends core.WebPlugin {
@@ -93,6 +96,9 @@ class ContentsquareWeb extends core.WebPlugin {
     }
     async collect(telemetryItem) {
         throw new Error('Contentsquare is only available on native platforms.');
+    }
+    async getPluginVersion() {
+        return { version: 'web' };
     }
 }
 

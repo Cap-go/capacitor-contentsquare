@@ -13,6 +13,7 @@ export interface ContentsquareNativePlugin {
   setPIISelectors(pii: PIIConfig): Promise<void>;
   setCapturedElementsSelector(options: { elements: string }): Promise<void>;
   collect(telemetryItem: TelemetryItem): Promise<void>;
+  getPluginVersion(): Promise<{ version: string }>;
 }
 
 /**
@@ -138,6 +139,14 @@ export interface ContentsquarePlugin {
    * Allows specific elements to be captured even when the current page is masked.
    */
   setCapturedElementsSelector(elements: string): Promise<void>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }
 
 export const enum CurrencyCode {
