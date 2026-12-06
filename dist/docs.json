@@ -142,7 +142,7 @@
             "text": "9.1.0"
           }
         ],
-        "docs": "Get the native Capacitor plugin version.\n\nOn web, resolves with `{ version: 'web' }`.",
+        "docs": "Get the native Capacitor plugin version.\n\nOn web, resolves with `{ version: 'web' }`.\n\nOn a native binary built before this method existed (9.1.0), the call rejects with\ncode `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.",
         "complexTypes": [],
         "slug": "getpluginversion"
       }
