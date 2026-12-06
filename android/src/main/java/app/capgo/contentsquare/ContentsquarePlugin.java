@@ -24,7 +24,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "Contentsquare")
 public class ContentsquarePlugin extends Plugin {
 
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.1.0";
     private ContentsquareTelemetry telemetry;
     private ExternalBridgeInterface xpfBridge;
     private ContentsquareJSInjector jsInjector;
