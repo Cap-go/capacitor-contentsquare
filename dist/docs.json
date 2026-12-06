@@ -139,10 +139,10 @@
           },
           {
             "name": "since",
-            "text": "9.0.0"
+            "text": "9.1.0"
           }
         ],
-        "docs": "Get the native Capacitor plugin version.",
+        "docs": "Get the native Capacitor plugin version.\n\nOn web, resolves with `{ version: 'web' }`.",
         "complexTypes": [],
         "slug": "getpluginversion"
       }
