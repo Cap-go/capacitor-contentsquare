@@ -126,6 +126,25 @@
         "docs": "Allows specific elements to be captured even when the current page is masked.",
         "complexTypes": [],
         "slug": "setcapturedelementsselector"
+      },
+      {
+        "name": "getPluginVersion",
+        "signature": "() => Promise<{ version: string; }>",
+        "parameters": [],
+        "returns": "Promise<{ version: string; }>",
+        "tags": [
+          {
+            "name": "returns",
+            "text": "Promise that resolves with the plugin version"
+          },
+          {
+            "name": "since",
+            "text": "9.1.0"
+          }
+        ],
+        "docs": "Get the native Capacitor plugin version.\n\nOn web, resolves with `{ version: 'web' }`.\n\nOn a native binary built before this method existed (9.1.0), the call rejects with\ncode `UNIMPLEMENTED`: treat that as a plugin version older than 9.1.0.",
+        "complexTypes": [],
+        "slug": "getpluginversion"
       }
     ],
     "properties": []

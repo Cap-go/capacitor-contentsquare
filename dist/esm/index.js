@@ -55,6 +55,9 @@ const ContentsquarePlugin = {
     async setCapturedElementsSelector(elements) {
         await Contentsquare.setCapturedElementsSelector({ elements });
     },
+    async getPluginVersion() {
+        return Contentsquare.getPluginVersion();
+    },
 };
 export * from './definitions';
 export { Contentsquare, ContentsquarePlugin };

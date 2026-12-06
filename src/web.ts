@@ -60,4 +60,8 @@ export class ContentsquareWeb extends WebPlugin implements ContentsquareNativePl
     void telemetryItem;
     throw new Error('Contentsquare is only available on native platforms.');
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }

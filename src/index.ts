@@ -82,6 +82,10 @@ const ContentsquarePlugin: ContentsquarePluginType = {
   async setCapturedElementsSelector(elements: string): Promise<void> {
     await Contentsquare.setCapturedElementsSelector({ elements });
   },
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return Contentsquare.getPluginVersion();
+  },
 };
 
 export * from './definitions';

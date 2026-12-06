@@ -13,6 +13,7 @@ import com.contentsquare.android.api.bridge.xpf.SDKState;
 import com.contentsquare.android.api.bridge.xpf.SDKStateChangeType;
 import com.contentsquare.android.api.bridge.xpf.XpfInterface;
 import com.contentsquare.android.api.model.Transaction;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -23,6 +24,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "Contentsquare")
 public class ContentsquarePlugin extends Plugin {
 
+    private final String pluginVersion = "9.0.0";
     private ContentsquareTelemetry telemetry;
     private ExternalBridgeInterface xpfBridge;
     private ContentsquareJSInjector jsInjector;
@@ -184,6 +186,17 @@ public class ContentsquarePlugin extends Plugin {
     @PluginMethod(returnType = PluginMethod.RETURN_PROMISE)
     public void onReady(final PluginCall call) {
         call.resolve();
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
+        }
     }
 
     @PluginMethod(returnType = PluginMethod.RETURN_PROMISE)

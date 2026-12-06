@@ -18,4 +18,7 @@ export declare class ContentsquareWeb extends WebPlugin implements Contentsquare
         elements: string;
     }): Promise<void>;
     collect(telemetryItem: TelemetryItem): Promise<void>;
+    getPluginVersion(): Promise<{
+        version: string;
+    }>;
 }

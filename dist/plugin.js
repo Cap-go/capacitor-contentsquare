@@ -57,6 +57,9 @@ var capacitorContentsquare = (function (exports, core) {
         async setCapturedElementsSelector(elements) {
             await Contentsquare.setCapturedElementsSelector({ elements });
         },
+        async getPluginVersion() {
+            return Contentsquare.getPluginVersion();
+        },
     };
 
     class ContentsquareWeb extends core.WebPlugin {
@@ -92,6 +95,9 @@ var capacitorContentsquare = (function (exports, core) {
         }
         async collect(telemetryItem) {
             throw new Error('Contentsquare is only available on native platforms.');
+        }
+        async getPluginVersion() {
+            return { version: 'web' };
         }
     }
 
